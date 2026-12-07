@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11130e">
+  <meta name="theme-color" content="#030408">
   <title>Happy Birthday, Madam</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -12,38 +12,17 @@
   <main class="birthday-scene">
     <figure class="photo-frame">
       <img
-        class="birthday-photo"
+        class="portrait-source"
         id="birthday-photo"
         src="assets/birthday-photo.jpg"
         alt="A portrait of the birthday celebrant"
         fetchpriority="high"
+        decoding="async"
       >
     </figure>
-
     <canvas class="portrait-canvas" id="portrait-canvas" aria-hidden="true"></canvas>
-
-    <svg class="flower-library" aria-hidden="true" focusable="false">
-      <defs>
-        <g id="rose-flower" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M60 23c13-9 27 4 19 17 17-2 22 17 7 25 4 17-16 25-27 12-15 9-30-5-21-19-14-10-5-28 11-27-1-8 4-13 11-8Z" stroke-width="2.5"></path>
-          <path d="M47 48c6-11 20-16 29-8 8 8 1 19-9 18-7-1-10-8-5-12 3-3 8-2 9 2M57 69c2 15-3 30-13 43m14-25c10-8 19-9 28-7-5 10-13 15-26 13m-10 5c-10-7-18-8-27-6 5 10 14 14 25 12" stroke-width="2.2"></path>
-          <path d="M60 31c7 3 10 9 8 15M48 38c-2 7 1 12 7 15M71 57c-5 6-11 8-17 5" stroke-width="1.5" opacity=".8"></path>
-        </g>
-        <g id="hibiscus-flower" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <g stroke-width="2.2">
-            <path d="M60 62C44 52 41 35 49 28c6-5 13 3 11 25-2-22 5-30 12-25 8 7 5 24-12 34 19-9 32-6 34 3 2 9-12 15-32 9 19 8 26 19 20 26-7 7-19-2-22-21 3 20-4 31-13 30-9-1-11-16-3-33-9 17-21 22-27 15-5-7 3-19 20-29-17 9-31 5-32-4-2-9 12-14 32-8"></path>
-          </g>
-          <path d="M60 58c4 15 3 29-7 50m3-27c-10-7-18-8-27-5 5 10 14 14 25 11m9-14c10-7 18-8 27-5-5 10-14 14-25 11" stroke="#78f0b5" stroke-width="2.2"></path>
-          <path d="M60 53c7 0 13 5 13 12s-6 12-13 12-13-5-13-12 6-12 13-12Z" stroke="#ffe38b" stroke-width="2"></path>
-          <path d="M61 63c11-8 22-9 29-6m-2-1 4-5m-4 5 6 2" stroke="#ffe38b" stroke-width="2"></path>
-          <circle cx="92" cy="56" r="2" fill="#ffe38b" stroke="none"></circle>
-        </g>
-      </defs>
-    </svg>
-    <svg class="corner-flower flower--rose flower--top-left" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose-flower"></use></svg>
-    <svg class="corner-flower flower--hibiscus flower--top-right" viewBox="0 0 120 120" aria-hidden="true"><use href="#hibiscus-flower"></use></svg>
-    <svg class="corner-flower flower--hibiscus flower--bottom-left" viewBox="0 0 120 120" aria-hidden="true"><use href="#hibiscus-flower"></use></svg>
-    <svg class="corner-flower flower--rose flower--bottom-right" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose-flower"></use></svg>
+    <div class="photo-shade" aria-hidden="true"></div>
+    <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
 
     <header class="topbar">
       <p class="brand">Digital bloom <span aria-hidden="true">/</span> 0101</p>
@@ -56,14 +35,6 @@
       <p class="message">May your day be filled with love, laughter, and little moments of magic.</p>
     </section>
 
-    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
-      <div class="loading-card">
-        <p class="loading-kicker">INITIALIZING DIGITAL BLOOM</p>
-        <h2 class="loading-title">Happy Birthday,<span>Madhuri Miss</span></h2>
-        <div class="loading-track" aria-hidden="true"><span></span></div>
-        <p class="loading-caption">Preparing your celebration</p>
-      </div>
-    </div>
   </main>
 
   <audio id="birthday-audio" src="assets/birthday-song.mp3" preload="auto" autoplay></audio>
