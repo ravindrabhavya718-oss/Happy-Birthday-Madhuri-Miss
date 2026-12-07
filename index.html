@@ -35,6 +35,18 @@
       <p class="message">May your day be filled with love, laughter, and little moments of magic.</p>
     </section>
 
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+      <span class="music-toggle-icon" aria-hidden="true">♪</span>
+      <span id="music-toggle-label">Play music</span>
+    </button>
+
+    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-content">
+        <span class="loading-star" aria-hidden="true">✦</span>
+        <p>Preparing your birthday surprise</p>
+        <span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </div>
   </main>
 
   <audio id="birthday-audio" src="assets/birthday-song.mp3" preload="auto" autoplay></audio>
