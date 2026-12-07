@@ -274,6 +274,11 @@ body {
 }
 
 @media (max-width: 600px) {
+  .music-toggle,
+  .music-status-visible {
+    display: none !important;
+  }
+
   .topbar {
     top: max(16px, env(safe-area-inset-top));
     right: max(16px, env(safe-area-inset-right));
