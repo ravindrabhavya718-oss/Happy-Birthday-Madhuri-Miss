@@ -1,0 +1,7 @@
+Put your own photo in this folder and rename it exactly to: birthday-photo.jpg
+The final path must be: assets/birthday-photo.jpg
+Use a JPG image for the simplest setup. Update the image src in index.html if you use a different name.
+
+Optional music:
+Add your own 30-second MP3 as: assets/birthday-song.mp3
+The page attempts autoplay and stops playback at 30 seconds. Some browsers require a first tap before they allow audio.
