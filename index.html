@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030408">
   <title>Happy Birthday, Madam</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <main class="birthday-scene">
@@ -35,11 +35,6 @@
       <p class="message">May your day be filled with love, laughter, and little moments of magic.</p>
     </section>
 
-    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
-      <span class="music-toggle-icon" aria-hidden="true">♪</span>
-      <span id="music-toggle-label">Play music</span>
-    </button>
-
     <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
       <div class="loading-content">
         <span class="loading-star" aria-hidden="true">✦</span>
@@ -49,7 +44,7 @@
     </div>
   </main>
 
-  <audio id="birthday-audio" src="assets/birthday-song.mp3" preload="auto" autoplay></audio>
+  <audio id="birthday-audio" src="assets/birthday-song.mp3" preload="auto" loop></audio>
   <p class="visually-hidden" id="music-status" role="status" aria-live="polite"></p>
 </body>
 </html>

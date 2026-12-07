@@ -12,8 +12,6 @@ const photoOverlayCanvas = document.createElement("canvas");
 const photoOverlayContext = photoOverlayCanvas.getContext("2d");
 const birthdayAudio = document.getElementById("birthday-audio");
 const musicStatus = document.getElementById("music-status");
-const musicToggle = document.getElementById("music-toggle");
-const musicToggleLabel = document.getElementById("music-toggle-label");
 const characterSet = "1I7JLTFCZXYVKS2P3R5AUGD096B8QMW";
 const additionalPhotoSources = [
   "assets/birthday-photo-2.jpg",
@@ -33,8 +31,7 @@ const sparkleColors = ["#fff0c4", "#b9f4ff", "#ffd1df"];
 const ripples = [];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const formationDuration = 1800;
-const introMinimumDuration = 1100;
-const introStartedAt = performance.now();
+const introMinimumDuration = 3000;
 const portraitCells = [];
 for (const source of additionalPhotoSources) {
   const image = new Image();
@@ -69,6 +66,7 @@ let lastFrameTime = 0;
 let lastPointerAt = 0;
 let resizeTimer = 0;
 let introTimer = 0;
+let musicNeedsGesture = false;
 let portraitImage = photo;
 let activePhotoIndex = 0;
 let photoOrder = [];
@@ -569,10 +567,10 @@ function updatePhotoStatus() {
   }
 
   if (photoEntries[0].status !== "loading" && !introTimer) {
-    const remaining = Math.max(0, introMinimumDuration - (performance.now() - introStartedAt));
     introTimer = window.setTimeout(() => {
       loadingScreen.classList.add("is-hidden");
-    }, remaining);
+      startBirthdayMusic();
+    }, introMinimumDuration);
   }
 
   if (photoEntries[0].status === "ready" && !photoSequenceStarted) {
@@ -594,10 +592,10 @@ function updatePhotoStatus() {
   }
 }
 
-function updateMusicToggle(label) {
-  const isPlaying = !birthdayAudio.paused && !birthdayAudio.ended;
-  musicToggle.setAttribute("aria-pressed", String(isPlaying));
-  musicToggleLabel.textContent = label || (isPlaying ? "Pause music" : "Play music");
+function setMusicStatus(message, visible = false) {
+  musicStatus.textContent = message;
+  musicStatus.classList.toggle("visually-hidden", !visible);
+  musicStatus.classList.toggle("music-status-visible", visible);
 }
 
 async function startBirthdayMusic() {
@@ -607,42 +605,28 @@ async function startBirthdayMusic() {
 
   try {
     await birthdayAudio.play();
-    musicStatus.textContent = "";
-    updateMusicToggle();
+    musicNeedsGesture = false;
+    setMusicStatus("");
   } catch (error) {
     if (error.name === "NotAllowedError") {
-      musicStatus.textContent = "Autoplay was blocked. Press Play music to start.";
-      updateMusicToggle();
+      musicNeedsGesture = true;
+      setMusicStatus("Your browser blocked autoplay. Tap anywhere once to start the music.", true);
       return;
     }
 
     if (error.name === "NotSupportedError" || birthdayAudio.error) {
-      musicStatus.textContent = "Could not play assets/birthday-song.mp3. Check that it is a supported audio file.";
-      updateMusicToggle("Retry music");
+      setMusicStatus("Could not play the birthday song. Check that assets/birthday-song.mp3 is supported.", true);
       return;
     }
 
     console.error("Could not start birthday music:", error);
-    musicStatus.textContent = "Could not start the music. Press Play music to try again.";
-    updateMusicToggle();
+    setMusicStatus("Could not start the music. Tap anywhere to try again.", true);
   }
 }
 
-musicToggle.addEventListener("click", () => {
-  if (birthdayAudio.paused || birthdayAudio.ended) {
-    startBirthdayMusic();
-  } else {
-    birthdayAudio.pause();
-  }
-});
-
 birthdayAudio.addEventListener("playing", () => {
-  musicStatus.textContent = "";
-  updateMusicToggle();
-});
-
-birthdayAudio.addEventListener("pause", () => {
-  updateMusicToggle();
+  musicNeedsGesture = false;
+  setMusicStatus("");
 });
 
 if (photo.complete) {
@@ -663,8 +647,17 @@ if (photo.complete) {
 }
 
 scene.addEventListener("pointerdown", (event) => {
+  if (musicNeedsGesture) {
+    startBirthdayMusic();
+  }
   addRipple(event.clientX, event.clientY);
   lastPointerAt = performance.now();
+}, { passive: true });
+
+window.addEventListener("keydown", () => {
+  if (musicNeedsGesture) {
+    startBirthdayMusic();
+  }
 }, { passive: true });
 
 scene.addEventListener("pointermove", (event) => {
@@ -679,19 +672,11 @@ scene.addEventListener("pointermove", (event) => {
   lastPointerAt = now;
 }, { passive: true });
 
-birthdayAudio.addEventListener("timeupdate", () => {
-  if (birthdayAudio.currentTime >= 30) {
-    birthdayAudio.pause();
-    birthdayAudio.currentTime = 30;
-  }
-});
-
 birthdayAudio.addEventListener("error", () => {
   if (birthdayAudio.error && birthdayAudio.error.code === MediaError.MEDIA_ERR_ABORTED) {
     return;
   }
-  musicStatus.textContent = "Could not play assets/birthday-song.mp3. Check that it is a supported audio file.";
-  updateMusicToggle("Retry music");
+  setMusicStatus("Could not play the birthday song. Check that assets/birthday-song.mp3 is supported.", true);
 });
 
 window.addEventListener("resize", () => {
@@ -717,7 +702,5 @@ document.addEventListener("visibilitychange", () => {
   resumePhotoSequence();
 });
 
-updateMusicToggle();
-startBirthdayMusic();
 resizeCanvases();
 startAnimation();
